@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+html[lang="my"] {
+  font-family: "Myanmar Text", "Noto Sans Myanmar", sans-serif;
+}
+
+html[lang="my"] .font-serif {
+  font-family: "Myanmar Text", "Noto Sans Myanmar", sans-serif;
+}
+
+html[lang="my"] p,
+html[lang="my"] li {
+  line-height: 1.9;
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}

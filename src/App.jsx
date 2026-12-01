@@ -38,6 +38,7 @@ function App() {
     '#culture': <Culture language={language} />,
     '#activities': <Activities language={language} />,
     '#join': <Join language={language} />,
+    '#contact': <Join language={language} contactRoute />,
   }
 
   return (

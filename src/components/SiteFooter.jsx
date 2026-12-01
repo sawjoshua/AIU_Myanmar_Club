@@ -43,13 +43,53 @@ function SiteFooter({ language }) {
                 </li>
               ))}
             </ul>
+            <div className="mt-4 flex items-center gap-3">
+              <a
+                href="https://www.facebook.com/share/1G9PPZkDtd/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Facebook link in a new tab"
+                title="Facebook"
+                className="grid size-10 place-items-center rounded-full transition duration-200 hover:scale-110 hover:drop-shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32A852]"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7">
+                  <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                  <path
+                    fill="white"
+                    d="M13.55 24v-8.73h2.93l.44-3.41h-3.37V9.68c0-.99.28-1.66 1.69-1.66H17V4.97c-.31-.04-1.37-.13-2.6-.13-2.57 0-4.33 1.57-4.33 4.45v2.57H7.16v3.41h2.91V24h3.48Z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/aiu_myanmarclub?avpt=bDVncTZyOHB6dnds"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Instagram link in a new tab"
+                title="Instagram"
+                className="grid size-10 place-items-center rounded-full transition duration-200 hover:scale-110 hover:drop-shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32A852]"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7">
+                  <defs>
+                    <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#FFC107" />
+                      <stop offset="50%" stopColor="#F44336" />
+                      <stop offset="100%" stopColor="#9C27B0" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-gradient)" />
+                  <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="white" strokeWidth="1.8" />
+                  <circle cx="12" cy="12" r="3.1" fill="none" stroke="white" strokeWidth="1.8" />
+                  <circle cx="17.2" cy="6.9" r="1.1" fill="white" />
+                </svg>
+              </a>
+            </div>
           </div>
           <div>
             <h3 className="mb-5 font-serif text-lg font-semibold text-[#328A4A]">{t(language, "communityHeading")}</h3>
             <ul className="space-y-3">
               <li><a href="#join" className="text-sm text-[#666666] hover:text-[#328A4A]">{t(language, "joinClub")}</a></li>
               <li><a href="#activities" className="text-sm text-[#666666] hover:text-[#328A4A]">{t(language, "culturalEvents")}</a></li>
-              <li><a href="#join" className="text-sm text-[#666666] hover:text-[#328A4A]">{t(language, "contactUs")}</a></li>
+              <li><a href="#contact" className="text-sm text-[#666666] hover:text-[#328A4A]">{t(language, "contactUs")}</a></li>
             </ul>
           </div>
           <div>

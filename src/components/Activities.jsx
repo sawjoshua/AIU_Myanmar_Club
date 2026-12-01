@@ -50,7 +50,7 @@ function PhotoCarousel({ language, title, photos }) {
   }, [index, playing, hovered, inView, photos.length]);
 
   return (
-    <section ref={rootRef} className="w-full max-w-[560px] justify-self-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#32a852]" aria-roledescription="carousel" aria-label={title} tabIndex={0}
+    <section ref={rootRef} className="min-w-0 w-full max-w-[500px] justify-self-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#32a852]" aria-roledescription="carousel" aria-label={title} tabIndex={0}
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") { event.preventDefault(); goTo(index - 1); }
@@ -63,9 +63,9 @@ function PhotoCarousel({ language, title, photos }) {
         if (Math.abs(delta) > 50) goTo(index + (delta < 0 ? 1 : -1));
         startXRef.current = null;
       }}>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="font-serif text-lg font-semibold text-[#26352c] sm:text-xl">{title}</h3>
-        <span className="rounded-full border border-[#dce7dc] bg-white px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#59665d]">{index + 1} / {photos.length}</span>
+      <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
+        <h3 className="min-w-0 font-serif text-lg font-semibold text-[#26352c] sm:text-xl">{title}</h3>
+        <span className="shrink-0 rounded-full border border-[#dce7dc] bg-white px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#59665d]">{index + 1} / {photos.length}</span>
       </div>
 
       <div className="relative overflow-hidden rounded-xl border border-[#e1e7e1] bg-white shadow-[0_14px_34px_rgba(38,53,44,0.12)]">
@@ -73,9 +73,9 @@ function PhotoCarousel({ language, title, photos }) {
         <div className="overflow-hidden touch-pan-y">
           <div className="flex transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${index * 100}%)` }}>
             {photos.map((src, slideIndex) => (
-              <figure key={src} className="relative flex aspect-[2/1] min-w-full items-end" aria-roledescription="slide" aria-label={`${slideIndex + 1} ${t(language, "ofLabel")} ${photos.length}`}>
+              <figure key={src} className="relative flex aspect-[16/10] min-w-full shrink-0 items-end sm:aspect-[16/9]" aria-roledescription="slide" aria-label={`${slideIndex + 1} ${t(language, "ofLabel")} ${photos.length}`}>
                 <img src={src} alt={`${title} ${slideIndex + 1}`} loading={slideIndex === 0 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
-                <figcaption className="relative w-full bg-gradient-to-t from-[#17221b]/85 via-[#17221b]/35 to-transparent px-5 pb-4 pt-12 text-white sm:px-8 sm:pb-5 sm:pt-14">
+                <figcaption className="relative w-full bg-gradient-to-t from-[#17221b]/85 via-[#17221b]/35 to-transparent px-3 pb-3 pt-10 text-white sm:px-6 sm:pb-4 sm:pt-12">
                   <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#f2c21a]">{title}</p>
                   <p className="mt-1 text-sm text-white/80">{t(language, "galleryImageLabel")} {slideIndex + 1}</p>
                 </figcaption>
@@ -245,7 +245,7 @@ function Activities({ language }) {
               <p className="max-w-[560px] text-sm leading-7 text-[#6e7378]">{t(language, "photoGalleryIntro")}</p>
             </div>
           </div>
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
+          <div className="grid min-w-0 gap-10 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
             {photoCategories.map((category) => (
               <PhotoCarousel key={category.title} language={language} title={category.title} photos={category.photos} />
             ))}

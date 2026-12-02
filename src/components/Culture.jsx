@@ -1,5 +1,7 @@
 import { translate as t } from "../translations.js";
+import ImageWithState from "./ImageWithState.jsx";
 
+// Renders the culture/tradition cards; text is translated here and each photo delegates loading/error UI to ImageWithState.jsx.
 function Culture({ language }) {
   const traditions = [
     { title: t(language, "fellowship"), text: t(language, "fellowshipText"), image: "/assets/images/combined-vesper/photo_2026-11-13_22-57-02.jpg" },
@@ -20,7 +22,13 @@ function Culture({ language }) {
         <div className="grid gap-5 md:grid-cols-3">
           {traditions.map((tradition) => (
             <article key={tradition.title} className="overflow-hidden border border-[#eee8df] bg-[#fffaf2]">
-              <img src={tradition.image} alt={tradition.title} className="h-[220px] w-full object-cover" />
+              <ImageWithState
+                language={language}
+                src={tradition.image}
+                alt={tradition.title}
+                className="h-[220px] w-full"
+                imageClassName="size-full object-cover"
+              />
               <div className="p-6">
                 <h2 className="font-serif text-xl font-semibold">{tradition.title}</h2>
                 <p className="mt-2 text-sm leading-7 text-[#6e7378]">{tradition.text}</p>

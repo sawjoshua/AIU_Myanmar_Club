@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { translate as t } from "../translations.js";
 import MyanmarStripe from "./MyanmarStripe.jsx";
+import ImageWithState from "./ImageWithState.jsx";
 
+// Renders one photo gallery; slide and thumbnail image states come from ImageWithState.jsx.
 function PhotoCarousel({ language, title, photos }) {
   const rootRef = useRef(null);
   const progressRef = useRef(null);
@@ -49,6 +51,17 @@ function PhotoCarousel({ language, title, photos }) {
     };
   }, [index, playing, hovered, inView, photos.length]);
 
+  if (photos.length === 0) {
+    return (
+      <section className="min-w-0 w-full max-w-[500px] justify-self-center" aria-label={title}>
+        <h3 className="mb-3 font-serif text-lg font-semibold text-[#26352c] sm:text-xl">{title}</h3>
+        <p role="status" className="rounded-xl border border-[#dce7dc] bg-white px-5 py-8 text-center text-sm text-[#59665d]">
+          {t(language, "noPhotos")}
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section ref={rootRef} className="min-w-0 w-full max-w-[500px] justify-self-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#32a852]" aria-roledescription="carousel" aria-label={title} tabIndex={0}
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
@@ -74,7 +87,15 @@ function PhotoCarousel({ language, title, photos }) {
           <div className="flex transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${index * 100}%)` }}>
             {photos.map((src, slideIndex) => (
               <figure key={src} className="relative flex aspect-[16/10] min-w-full shrink-0 items-end sm:aspect-[16/9]" aria-roledescription="slide" aria-label={`${slideIndex + 1} ${t(language, "ofLabel")} ${photos.length}`}>
-                <img src={src} alt={`${title} ${slideIndex + 1}`} loading={slideIndex === 0 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
+                <ImageWithState
+                  key={src}
+                  language={language}
+                  src={src}
+                  alt={`${title} ${slideIndex + 1}`}
+                  loading={slideIndex === 0 ? "eager" : "lazy"}
+                  className="absolute inset-0"
+                  imageClassName="size-full object-cover"
+                />
                 <figcaption className="relative w-full bg-gradient-to-t from-[#17221b]/85 via-[#17221b]/35 to-transparent px-3 pb-3 pt-10 text-white sm:px-6 sm:pb-4 sm:pt-12">
                   <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#f2c21a]">{title}</p>
                   <p className="mt-1 text-sm text-white/80">{t(language, "galleryImageLabel")} {slideIndex + 1}</p>
@@ -107,7 +128,14 @@ function PhotoCarousel({ language, title, photos }) {
       <div className="scrollbar-hidden mt-2.5 flex gap-1.5 overflow-x-auto pb-1 sm:gap-2" aria-label={t(language, "photoThumbnailsLabel")}>
         {photos.map((src, thumbIndex) => (
           <button key={src} type="button" onClick={() => goTo(thumbIndex)} aria-label={`${t(language, "showPhotoLabel")} ${thumbIndex + 1}`} aria-current={thumbIndex === index ? "true" : undefined} className={`aspect-[16/10] w-[58px] shrink-0 overflow-hidden rounded-lg border-2 bg-white p-0 opacity-65 transition hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32a852] sm:w-[68px] ${thumbIndex === index ? "border-[#32a852] opacity-100" : "border-transparent"}`}>
-            <img src={src} alt="" loading="lazy" className="block size-full object-cover" />
+            <ImageWithState
+              key={src}
+              language={language}
+              src={src}
+              alt=""
+              className="size-full"
+              imageClassName="size-full object-cover"
+            />
           </button>
         ))}
       </div>
@@ -115,6 +143,7 @@ function PhotoCarousel({ language, title, photos }) {
   );
 }
 
+// Owns the activity, gallery, and schedule data; empty-state copy comes from translations.js.
 function Activities({ language }) {
   const activities = [
     { title: t(language, "welcomeParty"), category: t(language, "community"), image: "/assets/images/welcome-back-party/group_photo.png" },
@@ -220,9 +249,19 @@ function Activities({ language }) {
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {activities.map((activity) => (
+            {activities.length === 0 ? (
+              <p role="status" className="rounded-xl border border-[#dce7dc] bg-white px-5 py-8 text-center text-sm text-[#59665d] sm:col-span-2 lg:col-span-3">
+                {t(language, "noActivities")}
+              </p>
+            ) : activities.map((activity) => (
               <article key={activity.title} className="group relative min-h-[260px] overflow-hidden">
-                <img src={activity.image} alt={activity.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <ImageWithState
+                  language={language}
+                  src={activity.image}
+                  alt={activity.title}
+                  className="absolute inset-0"
+                  imageClassName="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6 text-white">
                   <p className="mb-2 text-[10px] font-bold uppercase tracking-[2px] text-[#ffdf85]">{activity.category}</p>
@@ -246,7 +285,11 @@ function Activities({ language }) {
             </div>
           </div>
           <div className="grid min-w-0 gap-10 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
-            {photoCategories.map((category) => (
+            {photoCategories.length === 0 ? (
+              <p role="status" className="rounded-xl border border-[#dce7dc] bg-white px-5 py-8 text-center text-sm text-[#59665d] lg:col-span-2">
+                {t(language, "noPhotos")}
+              </p>
+            ) : photoCategories.map((category) => (
               <PhotoCarousel key={category.title} language={language} title={category.title} photos={category.photos} />
             ))}
           </div>
@@ -273,7 +316,13 @@ function Activities({ language }) {
                 </tr>
               </thead>
               <tbody>
-                {semesterActivities.map((activity) => (
+                {semesterActivities.length === 0 ? (
+                  <tr>
+                    <td colSpan={3} role="status" className="px-6 py-5 text-center text-sm text-[#59665d]">
+                      {t(language, "noActivities")}
+                    </td>
+                  </tr>
+                ) : semesterActivities.map((activity) => (
                   <tr key={activity.title} className="border-t border-[#e7eee7] even:bg-[#f7fbf6]">
                     <th scope="row" className="px-6 py-5 align-top text-sm font-semibold leading-[1.5] text-[#26352c]">{activity.title}</th>
                     <td className="px-6 py-5 align-top text-sm leading-[1.65] text-[#6e7378]">{activity.description}</td>

@@ -7,6 +7,7 @@ import Join from './components/Join.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
 
+// Selects the page from the URL hash and passes the chosen language into each page component.
 function App() {
   const [route, setRoute] = useState(window.location.hash || '#home')
   const [language, setLanguage] = useState(

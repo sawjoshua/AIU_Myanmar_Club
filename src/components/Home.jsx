@@ -1,6 +1,8 @@
 import MyanmarStripe from "./MyanmarStripe.jsx";
 import { translate as t } from "../translations.js";
+import ImageWithState from "./ImageWithState.jsx";
 
+// Home-page sections use translations.js for copy and ImageWithState.jsx for content-photo loading/error UI.
 function Home({ language }) {
   return (
     <main>
@@ -56,10 +58,12 @@ function Home({ language }) {
 
           <div className="mt-9 grid gap-4 md:grid-cols-3">
             <a href="#about" className="group overflow-hidden border border-[#eee8df] bg-white transition-shadow hover:shadow-lg">
-              <img
+              <ImageWithState
+                language={language}
                 src="/assets/images/welcome-back-party/group_photo.png"
                 alt={t(language, "homeImageAltAbout")}
-                className="h-[190px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-[190px] w-full"
+                imageClassName="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <div className="p-5">
                 <p className="text-[10px] font-bold uppercase tracking-[1.7px] text-[#32a852]">{t(language, "homeAboutEyebrow")}</p>
@@ -69,10 +73,12 @@ function Home({ language }) {
               </div>
             </a>
             <a href="#culture" className="group overflow-hidden border border-[#eee8df] bg-white transition-shadow hover:shadow-lg">
-              <img
+              <ImageWithState
+                language={language}
                 src="/assets/images/culture-festival/bg1.png"
                 alt={t(language, "homeImageAltCulture")}
-                className="h-[190px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-[190px] w-full"
+                imageClassName="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <div className="p-5">
                 <p className="text-[10px] font-bold uppercase tracking-[1.7px] text-[#a77b20]">{t(language, "homeCultureEyebrow")}</p>
@@ -82,10 +88,12 @@ function Home({ language }) {
               </div>
             </a>
             <a href="#activities" className="group overflow-hidden border border-[#eee8df] bg-white transition-shadow hover:shadow-lg">
-              <img
+              <ImageWithState
+                language={language}
                 src="/assets/images/combined-vesper/bg.jpg"
                 alt={t(language, "homeImageAltActivities")}
-                className="h-[190px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-[190px] w-full"
+                imageClassName="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <div className="p-5">
                 <p className="text-[10px] font-bold uppercase tracking-[1.7px] text-[#e9273f]">{t(language, "homeActivitiesEyebrow")}</p>
@@ -101,10 +109,12 @@ function Home({ language }) {
       <section className="relative bg-white px-4 py-16 sm:px-6 sm:py-20">
         <MyanmarStripe className="absolute left-0 top-0" />
         <div className="mx-auto grid max-w-[1160px] overflow-hidden border border-[#eee8df] md:grid-cols-2">
-          <img
+          <ImageWithState
+            language={language}
             src="/assets/images/Thadingyut/photo_2026-10-25_21-17-43.jpg"
             alt={t(language, "homeFeaturedAlt")}
-            className="h-[280px] w-full object-cover sm:h-[360px] md:h-full"
+            className="h-[280px] w-full sm:h-[360px] md:h-full"
+            imageClassName="size-full object-cover"
           />
           <div className="flex flex-col justify-center bg-[#f7f3ea] p-7 sm:p-10 lg:p-14">
             <p className="text-[11px] font-extrabold uppercase tracking-[2px] text-[#e9273f]">

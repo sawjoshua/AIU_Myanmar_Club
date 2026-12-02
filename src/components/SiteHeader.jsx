@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { translate as t } from "../translations.js";
+import ImageWithState from "./ImageWithState.jsx";
 
+// Provides site navigation and language selection; the club logo uses ImageWithState.jsx for loading/error feedback.
 function SiteHeader({ language, onLanguageChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -19,10 +21,12 @@ function SiteHeader({ language, onLanguageChange }) {
           className="flex min-w-0 items-center gap-2 sm:gap-3"
           onClick={() => setMenuOpen(false)}
         >
-          <img
+          <ImageWithState
+            language={language}
             src="/assets/images/logo/Logo.jpg"
             alt={t(language, "clubLogo")}
-            className="h-11 w-11 shrink-0 object-contain sm:h-[58px] sm:w-[58px]"
+            className="h-11 w-11 shrink-0 sm:h-[58px] sm:w-[58px]"
+            imageClassName="size-full object-contain"
           />
           <div className="min-w-0">
             <h2 className="whitespace-nowrap font-serif text-base font-bold text-[#292d32] sm:text-lg">

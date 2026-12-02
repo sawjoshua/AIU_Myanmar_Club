@@ -1,3 +1,4 @@
+// Shared English/Burmese copy for the page components and ImageWithState.jsx status messages.
 export const translations = {
   en: {
     switchLanguage: "Switch language",
@@ -135,6 +136,10 @@ export const translations = {
     playSlideshow: "Play",
     photoThumbnailsLabel: "Photo thumbnails",
     showPhotoLabel: "Show photo",
+    noActivities: "No activities are available right now.",
+    noPhotos: "No photos are available in this gallery yet.",
+    imageLoading: "Loading image",
+    imageUnavailable: "Image could not be loaded",
     joinEyebrow: "Join the community",
     joinTitle: "Preserve Myanmar culture. Build lifelong connections.",
     joinIntro: "Whether you are from Myanmar or interested in its heritage, we welcome you to participate in fellowship, cultural events, volunteering, and community activities.",
@@ -310,6 +315,10 @@ export const translations = {
     playSlideshow: "ဖွင့်ရန်",
     photoThumbnailsLabel: "ဓာတ်ပုံအသေးများ",
     showPhotoLabel: "ဓာတ်ပုံပြရန်",
+    noActivities: "လောလောဆယ် လှုပ်ရှားမှုများ မရှိသေးပါ။",
+    noPhotos: "ဤပြခန်းတွင် ဓာတ်ပုံများ မရှိသေးပါ။",
+    imageLoading: "ဓာတ်ပုံကို ဖွင့်နေသည်",
+    imageUnavailable: "ဓာတ်ပုံကို ဖွင့်၍မရပါ",
     joinEyebrow: "အသိုင်းအဝိုင်းတွင် ပါဝင်ရန်",
     joinTitle: "မြန်မာ့ယဉ်ကျေးမှုကို ထိန်းသိမ်းပြီး တစ်သက်တာဆက်ဆံရေးများ တည်ဆောက်ပါ။",
     joinIntro: "မြန်မာနိုင်ငံမှဖြစ်စေ၊ မြန်မာ့အမွေအနှစ်ကို စိတ်ဝင်စားသူဖြစ်စေ မိတ်သဟာယဖွဲ့ခြင်း၊ ယဉ်ကျေးမှုပွဲများ၊ စေတနာ့ဝန်ထမ်းလုပ်ငန်းများနှင့် အသိုင်းအဝိုင်းလှုပ်ရှားမှုများတွင် ပါဝင်ရန် ကြိုဆိုပါသည်။",
